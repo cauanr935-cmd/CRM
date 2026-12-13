@@ -1,0 +1,60 @@
+{
+  "oportunidades": [
+    {
+      "empresa": "Empresa Alpha",
+      "valorCentavos": 5000000,
+      "fase": "PROSPECCAO",
+      "status": "ABERTA",
+      "ponderadoCentavos": 0
+    },
+    {
+      "empresa": "Empresa Beta",
+      "valorCentavos": 8000000,
+      "fase": "REUNIAO",
+      "status": "ABERTA",
+      "ponderadoCentavos": 800000
+    },
+    {
+      "empresa": "Empresa Gama",
+      "valorCentavos": 12000000,
+      "fase": "NEGOCIACAO",
+      "status": "ABERTA",
+      "ponderadoCentavos": 6000000
+    },
+    {
+      "empresa": "Empresa Delta",
+      "valorCentavos": 9000000,
+      "fase": "NEGOCIACAO",
+      "status": "ABERTA",
+      "ponderadoCentavos": 4500000
+    },
+    {
+      "empresa": "Empresa Omega",
+      "valorCentavos": 20000000,
+      "fase": "NEG_AVANCADA",
+      "status": "ABERTA",
+      "ponderadoCentavos": 15000000
+    },
+    {
+      "empresa": "Empresa Prime",
+      "valorCentavos": 10000000,
+      "fase": "FECHAMENTO",
+      "status": "ABERTA",
+      "ponderadoCentavos": 9000000
+    }
+  ],
+  "esperado": {
+    "brutoCentavos": 64000000,
+    "ponderadoCentavos": 35300000,
+    "diferencaPct": 44.84,
+    "qtdAbertas": 6,
+    "qtdPorFase": {
+      "PROSPECCAO": 1,
+      "REUNIAO": 1,
+      "PROPOSTA": 0,
+      "NEGOCIACAO": 2,
+      "NEG_AVANCADA": 1,
+      "FECHAMENTO": 1
+    }
+  }
+}
