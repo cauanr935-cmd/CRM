@@ -1,0 +1,15 @@
+{
+  "entrada": {
+    "metaCentavos": 10000000,
+    "ticketMedioCentavos": 2500000,
+    "taxaPropostaVenda": 25,
+    "taxaReuniaoProposta": 50,
+    "taxaProspectReuniao": 30
+  },
+  "esperado": {
+    "vendas": 4,
+    "propostas": 16,
+    "reunioes": 32,
+    "prospects": 107
+  }
+}
