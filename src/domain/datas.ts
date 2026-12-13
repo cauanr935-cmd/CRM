@@ -1,7 +1,12 @@
 import { FUSO } from './config';
 
+const criarFormatador = (tz: string) =>
+  new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit' });
+// Criar o formatador é caro e `mesDe` roda por oportunidade (AC-3.4-d).
+const formatadorPadrao = criarFormatador(FUSO);
+
 export function mesDe(d: Date, tz: string = FUSO): string {
-  const partes = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit' }).formatToParts(d);
+  const partes = (tz === FUSO ? formatadorPadrao : criarFormatador(tz)).formatToParts(d);
   const valor = (tipo: string) => partes.find((p) => p.type === tipo)?.value;
   return `${valor('year')}-${valor('month')}`;
 }

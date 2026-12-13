@@ -1,0 +1,22 @@
+Gate G3 (automático) - PARCIAL
+Data: 2026-12-13T09:09:05-03:00
+Commit: 1574171 (main)
+Aviso: há alterações não commitadas
+
+✅ estrutura de pastas
+✅ prisma generate
+✅ lint
+✅ typecheck
+✅ build
+✅ testes de unidade e contrato
+    Test Files  12 passed (12)
+    Tests  168 passed (168)
+✅ banco de teste
+✅ migrações no db_test
+✅ testes de integração
+    Test Files  11 passed (11)
+    Tests  166 passed (166)
+✅ testes de desempenho
+    Test Files  1 passed (1)
+    Tests  2 passed (2)
+RESULTADO: APROVADO
