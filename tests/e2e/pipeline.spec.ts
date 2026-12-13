@@ -15,6 +15,7 @@ test('AC-4.3-a: o rodapé mostra os totais da Ana', async ({ page }) => {
   await expect(page.getByTestId('linha-oportunidade')).toHaveCount(6);
   await expect(bruto(page)).toHaveText('R$ 640.000,00');
   await expect(balanceado(page)).toHaveText('R$ 353.000,00');
+  await page.screenshot({ path: 'docs/gates/evidencias/pipeline.png', fullPage: true });
 });
 
 test('AC-4.3-b: editar o valor de Prime inline atualiza a linha e o total', async ({ page }) => {

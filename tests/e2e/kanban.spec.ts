@@ -48,6 +48,7 @@ test('AC-4.2-a: seis colunas na ordem, com os totais de Negociação da Ana', as
     /^Fechamento\s*90%/,
   ]);
   await totais(page, 'NEGOCIACAO', '2', 'R$ 210.000,00', 'R$ 105.000,00');
+  await page.screenshot({ path: 'docs/gates/evidencias/kanban.png', fullPage: true });
 
   const beta = page.getByTestId(`card-${BETA}`);
   await expect(beta).toContainText('Empresa Beta');

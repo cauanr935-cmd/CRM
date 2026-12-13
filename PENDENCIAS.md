@@ -101,3 +101,7 @@ PEND-H02 (ambiente local): segredo gerado no `.env`, ver a entrada acima.
 - Na importação: título = nome da empresa, dono = quem importa; **importar o mesmo arquivo duas vezes duplica** e uma
   falha de banco no meio deixa as linhas anteriores gravadas. Células começando com `= + - @` ganham `'` (anti-fórmula).
 - **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-011 · 🟡 LACUNA · `/time` para vendedor responde 200 com a página 404
+- O conteúdo é o da 404 e nenhum dado aparece; o status é 200 porque o layout já começou o streaming.
+- **Status:** ASSUMIDA · aberta em 2026-12-13
