@@ -1,6 +1,7 @@
 Gate G5 (automático)
-Data: 2026-12-13T13:08:44-03:00
-Commit: 694bd19 (main)
+Data: 2026-12-13T13:29:37-03:00
+Commit: b6c44a3 (main)
+Aviso: há alterações não commitadas
 
 ✅ estrutura de pastas
 ✅ prisma generate
@@ -20,5 +21,5 @@ Commit: 694bd19 (main)
     Tests  2 passed (2)
 ✅ preparação do banco para E2E
 ✅ testes E2E
-    57 passed (3.4m)
+    57 passed (3.3m)
 RESULTADO: APROVADO

@@ -33,6 +33,9 @@ async function arrastar(page: Page, id: string, fase: string) {
   await page.mouse.down();
   await page.mouse.move(para.x + para.width / 2, para.y + 200, { steps: 15 });
   await page.mouse.up();
+  // O dnd-kit engole cliques por 50 ms depois de soltar (para o arraste não abrir o link do card).
+  // Sem esperar, o robô clica em "Confirmar" dentro dessa janela e o clique se perde.
+  await page.waitForTimeout(100);
 }
 
 const faseNaApi = async (page: Page, id: string) => (await (await page.request.get(`/api/oportunidades/${id}`)).json()).fase;

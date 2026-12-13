@@ -107,7 +107,6 @@ PEND-H02 (ambiente local): segredo gerado no `.env`, ver a entrada acima.
 - O conteúdo é o da 404 e nenhum dado aparece; o status é 200 porque o layout já começou o streaming.
 - **Status:** ASSUMIDA · aberta em 2026-12-13
 
-### PEND-012 · 🟡 Teste intermitente no arraste do kanban (AC-4.2-c)
-- Falhou 2 vezes na suíte completa durante o desenvolvimento; não se reproduziu depois. Se voltar:
-  `pnpm test:e2e` e `pnpm exec playwright show-trace test-results/<pasta>/trace.zip`.
-- **Status:** ABERTA, não bloqueante · aberta em 2026-12-13
+### PEND-012 · ✅ Resolvida · Teste intermitente no arraste do kanban (AC-4.2-c)
+- Causa: o dnd-kit engole cliques por 50 ms depois de soltar; o teste clicava rápido demais. O teste passou a esperar.
+  Não afeta o uso por uma pessoa.
