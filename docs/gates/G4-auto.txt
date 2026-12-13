@@ -1,7 +1,6 @@
 Gate G4 (automático) - PARCIAL
-Data: 2026-12-13T09:24:04-03:00
-Commit: 61e40e1 (main)
-Aviso: há alterações não commitadas
+Data: 2026-12-13T09:29:53-03:00
+Commit: 72c0721 (main)
 
 ✅ estrutura de pastas
 ✅ prisma generate
@@ -20,6 +19,47 @@ Aviso: há alterações não commitadas
     Test Files  1 passed (1)
     Tests  2 passed (2)
 ✅ preparação do banco para E2E
-✅ testes E2E
-    5 passed (16.2s)
-RESULTADO: APROVADO
+❌ testes E2E (exit 1)
+    1 failed
+    33 passed (1.4m)
+    |   ✓  33 [chromium] › tests/e2e/shell.spec.ts:50:1 › o gestor escolhe o vendedor, que fica na URL e nos links do menu (1.8s)
+    |   ✓  34 [chromium] › tests/e2e/shell.spec.ts:67:1 › a 390 px o menu cabe na tela, sem violações graves, e / leva ao pipeline (1.5s)
+    | 
+    | 
+    |   1) [chromium] › tests/e2e/kanban.spec.ts:74:1 › AC-4.2-c: pular fases pede confirmação; cancelar mantém e confirmar move 
+    | 
+    |     Error: expect(locator).toBeVisible() failed
+    | 
+    |     Locator: getByTestId('coluna-NEGOCIACAO').getByTestId('card-seed-oportunidade-alpha')
+    |     Expected: visible
+    |     Timeout: 5000ms
+    |     Error: element(s) not found
+    | 
+    |     Call log:
+    |       - Expect "toBeVisible" getByTestId('coluna-NEGOCIACAO').getByTestId('card-seed-oportunidade-alpha') with timeout 5000ms
+    |       - waiting for getByTestId('coluna-NEGOCIACAO').getByTestId('card-seed-oportunidade-alpha')
+    | 
+    | 
+    |       85 |   await arrastar(page, ALPHA, 'NEGOCIACAO');
+    |       86 |   await dialogo.getByRole('button', { name: 'Confirmar' }).click();
+    |     > 87 |   await expect(cardNa(page, 'NEGOCIACAO', ALPHA)).toBeVisible();
+    |          |                                                   ^
+    |       88 |   await totais(page, 'NEGOCIACAO', '3', 'R$ 260.000,00', 'R$ 130.000,00');
+    |       89 |   expect(await faseNaApi(page, ALPHA)).toBe('NEGOCIACAO');
+    |       90 | });
+    |         at /home/inteli/Documentos/CRM/tests/e2e/kanban.spec.ts:87:51
+    | 
+    |     Error Context: test-results/kanban-AC-4-2-c-pular-fase-86435-lar-mantém-e-confirmar-move-chromium/error-context.md
+    | 
+    |     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    |     test-results/kanban-AC-4-2-c-pular-fase-86435-lar-mantém-e-confirmar-move-chromium/trace.zip
+    |     Usage:
+    | 
+    |         pnpm exec playwright show-trace test-results/kanban-AC-4-2-c-pular-fase-86435-lar-mantém-e-confirmar-move-chromium/trace.zip
+    | 
+    |     ────────────────────────────────────────────────────────────────────────────────────────────────
+    | 
+    |   1 failed
+    |     [chromium] › tests/e2e/kanban.spec.ts:74:1 › AC-4.2-c: pular fases pede confirmação; cancelar mantém e confirmar move 
+    |   33 passed (1.4m)
+RESULTADO: REPROVADO (1 passo(s) com falha)
