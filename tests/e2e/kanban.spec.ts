@@ -26,9 +26,10 @@ async function abrir(page: Page) {
 
 /** Arrasta com o mouse, pegando o card pelo nome da empresa. */
 async function arrastar(page: Page, id: string, fase: string) {
-  const de = (await page.getByTestId(`card-${id}`).locator('p').first().boundingBox())!;
+  const nome = page.getByTestId(`card-${id}`).locator('p').first();
+  // `hover` espera o card ficar visível e parado (layout ainda assentando ou diálogo fechando).
+  await nome.hover({ position: { x: 10, y: 5 } });
   const para = (await coluna(page, fase).boundingBox())!;
-  await page.mouse.move(de.x + 10, de.y + 5);
   await page.mouse.down();
   await page.mouse.move(para.x + para.width / 2, para.y + 200, { steps: 15 });
   await page.mouse.up();
