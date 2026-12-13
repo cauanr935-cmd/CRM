@@ -1,6 +1,8 @@
-import { PageHeader } from '@/components/ui/page-header';
+import type { Metadata } from 'next';
+import { PipelineLista } from '@/features/pipeline-lista/pipeline-lista';
 
-/** Provisória: a T4.3 substitui esta página. */
+export const metadata: Metadata = { title: 'Pipeline' };
+
 export default function PaginaPipeline() {
-  return <PageHeader titulo="Pipeline" />;
+  return <PipelineLista />;
 }
