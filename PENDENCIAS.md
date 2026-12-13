@@ -71,3 +71,17 @@ PEND-H02 (ambiente local): segredo gerado no `.env`, ver a entrada acima.
   totais; dashboard traz `porVendedor` para o gestor no modo time; PATCH aceita `ownerId` só para gestor;
   DELETE responde 204; upload CSV no campo `arquivo` (máx. 5 MB).
 - **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-005 · 🟡 LACUNA · Alertas em casos de borda (T1.4)
+- Empate de 50% entre duas fases gera um único "funil concentrado". Funil sem nenhuma oportunidade aberta dispara
+  "topo vazio" e "nada maduro" (leitura literal de RN-21/22).
+- **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-006 · 🟡 LACUNA · Taxas históricas (RN-18, T1.3)
+- "Chegou a X" considera qualquer passagem pela fase X ou além na janela; reaberta não conta como ganha; o mínimo de
+  10 oportunidades é global; taxa de 0% vira 1% (a RN-15 não aceita 0), o que pode gerar metas muito altas.
+- **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-007 · 🟡 LACUNA · Distribuições e forecast (T1.2)
+- `pctDoBruto` sem arredondamento; cobertura `null` também quando a meta é 0.
+- **Status:** ASSUMIDA · aberta em 2026-12-13

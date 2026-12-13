@@ -1,0 +1,13 @@
+Gate G1 (automático)
+Data: 2026-12-13T08:46:26-03:00
+Commit: f4175a6 (main)
+
+✅ estrutura de pastas
+✅ prisma generate
+✅ lint
+✅ typecheck
+✅ build
+✅ testes de unidade e contrato, cobertura do domínio >= 95%
+    Test Files  11 passed (11)
+    Tests  162 passed (162)
+RESULTADO: APROVADO
