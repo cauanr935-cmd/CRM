@@ -1,7 +1,6 @@
 Gate G2 (automático) - PARCIAL
-Data: 2026-12-13T08:53:20-03:00
-Commit: c082b7e (main)
-Aviso: há alterações não commitadas
+Data: 2026-12-13T08:57:58-03:00
+Commit: e767f96 (main)
 
 ✅ estrutura de pastas
 ✅ prisma generate
@@ -14,6 +13,6 @@ Aviso: há alterações não commitadas
 ✅ banco de teste
 ✅ migrações no db_test
 ✅ testes de integração
-    Test Files  2 passed (2)
-    Tests  30 passed (30)
+    Test Files  4 passed (4)
+    Tests  63 passed (63)
 RESULTADO: APROVADO
