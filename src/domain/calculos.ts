@@ -1,5 +1,7 @@
-import { probabilidadeDe, type Fase } from './fases';
+import { probabilidadeDe } from './fases';
 import type { OportunidadeCalc } from './tipos';
+
+export * from './calculos.distrib';
 
 /** RN-08: aritmética inteira, meio para cima. */
 export function ponderadoDe(o: OportunidadeCalc): number {
@@ -19,25 +21,4 @@ export function resumoPipeline(os: OportunidadeCalc[]): {
   const diferencaPct =
     brutoCentavos === 0 ? 0 : Math.round(((brutoCentavos - ponderadoCentavos) * 10000) / brutoCentavos) / 100;
   return { brutoCentavos, ponderadoCentavos, diferencaPct, qtdAbertas: abertas.length };
-}
-export function porFase(
-  _os: OportunidadeCalc[],
-): Array<{ fase: Fase; qtd: number; brutoCentavos: number; ponderadoCentavos: number; pctDoBruto: number }> {
-  throw new Error('NOT_IMPLEMENTED');
-}
-export function porMes(
-  _os: OportunidadeCalc[],
-  _hoje: Date,
-): Array<{ mes: string; qtd: number; brutoCentavos: number; ponderadoCentavos: number; atrasado: boolean }> {
-  throw new Error('NOT_IMPLEMENTED');
-}
-export function realizadoDoMes(_os: OportunidadeCalc[], _mes: string): number {
-  throw new Error('NOT_IMPLEMENTED');
-}
-export function forecastDoMes(
-  _os: OportunidadeCalc[],
-  _mes: string,
-  _metaCentavos: number | null,
-): { realizadoCentavos: number; ponderadoMesCentavos: number; forecastCentavos: number; coberturaPct: number | null } {
-  throw new Error('NOT_IMPLEMENTED');
 }
