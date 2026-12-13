@@ -1,0 +1,63 @@
+# STATUS
+
+| Etapa | Gate | Situação | Data |
+|---|---|---|---|
+| E0 Fundação e contratos | G0 | ⏳ | |
+| E1 Domínio | G1 | ⏳ | |
+| E2 Persistência e auth | G2 | ⏳ | |
+| E3 API | G3 | ⏳ | |
+| E4 UI | G4 | ⏳ | |
+| E5 MVP | G5 | ⏳ | |
+| E6 Método 3C | G6 | ⏳ | |
+| E7 Performance Book | G7 | ⏳ | |
+| E8 Deploy | G8 | ⏳ | |
+
+## Tarefas
+| ID | Onda | Status | Agente/branch | Critérios ✅/total | PENDs |
+|---|---|---|---|---|---|
+| T0.1 | 0A | INTEGRADA | orquestrador/main | 6/6 | PEND-001 |
+| T0.2 | 0B | INTEGRADA | orquestrador/main | 3/3 | |
+| T0.3 | 0B | PENDENTE | | 0/5 | |
+| T0.4 | 0B | PENDENTE | | 0/3 | |
+| T0.5 | 0B | PENDENTE | | 0/3 | |
+| T0.6 | 0B | PENDENTE | | 0/4 | |
+| T0.7 | 0B | PENDENTE | | 0/2 | |
+| T1.1 | 1A | PENDENTE | | 0/6 | |
+| T1.2 | 1A | PENDENTE | | 0/6 | |
+| T1.3 | 1A | PENDENTE | | 0/6 | |
+| T1.4 | 1A | PENDENTE | | 0/7 | |
+| T1.5 | 1A | PENDENTE | | 0/4 | |
+| T1.6 | 1A | PENDENTE | | 0/6 | |
+| T2.1 | 2A | PENDENTE | | 0/4 | |
+| T2.2 | 2B | PENDENTE | | 0/5 | |
+| T2.3 | 2B | PENDENTE | | 0/4 | |
+| T2.4 | 2A | PENDENTE | | 0/4 | |
+| T2.5 | 2C | PENDENTE | | 0/4 | |
+| T3.1 | 3A | PENDENTE | | 0/5 | |
+| T3.2 | 3A | PENDENTE | | 0/3 | |
+| T3.3 | 3A | PENDENTE | | 0/2 | |
+| T3.4 | 3A | PENDENTE | | 0/4 | |
+| T3.5 | 3A | PENDENTE | | 0/3 | |
+| T3.6 | 3B | PENDENTE | | 0/5 | |
+| T3.7 | 3B | PENDENTE | | 0/2 | |
+| T4.1 | 4A | PENDENTE | | 0/3 | |
+| T4.2 | 4B | PENDENTE | | 0/4 | |
+| T4.3 | 4B | PENDENTE | | 0/4 | |
+| T4.4 | 4B | PENDENTE | | 0/4 | |
+| T4.5 | 4B | PENDENTE | | 0/4 | |
+| T4.6 | 4B | PENDENTE | | 0/3 | |
+| T4.7 | 4C | PENDENTE | | 0/2 | |
+| T4.8 | 4C | PENDENTE | | 0/3 | |
+| T5.1 | 5A | PENDENTE | | 0/1 | |
+| T5.2 | 5A | PENDENTE | | 0/2 | |
+| T5.3 | 5A | PENDENTE | | 0/3 | |
+| T5.4 | 5A | PENDENTE | | 0/2 | |
+| T6.1 | 6A | PENDENTE | | 0/3 | |
+| T6.2 | 6A | PENDENTE | | 0/2 | |
+| T6.3 | 6A | PENDENTE | | 0/2 | |
+| T6.4 | 6A | PENDENTE | | 0/2 | |
+| T6.5 | 6A | PENDENTE | | 0/2 | |
+| T7.1 | 7A | PENDENTE | | 0/2 | |
+| T7.2 | 7A | PENDENTE | | 0/2 | |
+| T8.1 | 8A | PENDENTE | | 0/2 | |
+| T8.2 | 8A | PENDENTE | | 0/2 | |
