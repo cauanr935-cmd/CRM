@@ -7,7 +7,7 @@
 | E2 Persistência e auth | G2 | ✅ | 2026-12-13 |
 | E3 API | G3 | ✅ | 2026-12-13 |
 | E4 UI | G4 | ✅ | 2026-12-13 |
-| E5 MVP | G5 | ⏳ | |
+| E5 MVP | G5 | ✅ | 2026-12-13 |
 | E6 Método 3C | G6 | ⏳ | |
 | E7 Performance Book | G7 | ⏳ | |
 | E8 Deploy | G8 | ⏳ | |
@@ -48,10 +48,10 @@
 | T4.6 | 4B | INTEGRADA | task/T4.6 | 3/3 |  |
 | T4.7 | 4C | INTEGRADA | task/T4.7 | 2/2 |  |
 | T4.8 | 4C | INTEGRADA | task/T4.8 | 3/3 | PEND-011 |
-| T5.1 | 5A | PENDENTE | | 0/1 | |
-| T5.2 | 5A | PENDENTE | | 0/2 | |
-| T5.3 | 5A | PENDENTE | | 0/3 | |
-| T5.4 | 5A | PENDENTE | | 0/2 | |
+| T5.1 | 5A | INTEGRADA | task/T5.1 | 1/1 | |
+| T5.2 | 5A | INTEGRADA | task/T5.2 | 2/2 | |
+| T5.3 | 5A | INTEGRADA | task/T5.3 | 3/3 | |
+| T5.4 | 5A | INTEGRADA | task/T5.4 | 2/2 | |
 | T6.1 | 6A | PENDENTE | | 0/3 | |
 | T6.2 | 6A | PENDENTE | | 0/2 | |
 | T6.3 | 6A | PENDENTE | | 0/2 | |

@@ -13,7 +13,7 @@ importação/exportação CSV. Guia de uso: [docs/MANUAL.md](docs/MANUAL.md). Re
 
 ## Primeira execução
 
-Na raiz do projeto:
+Clone ou copie o projeto e, na raiz dele:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -21,7 +21,8 @@ cp .env.example .env      # só na primeira vez: sobrescreve um .env existente
 openssl rand -base64 32
 ```
 
-Edite o `.env`, colando a saída do último comando em `AUTH_SECRET`. Sem esse valor o app não inicia.
+No `.env`, preencha a linha `AUTH_SECRET=""`, que já existe, com a saída do último comando. Sem esse valor o app
+não inicia. A linha `AUTH_URL` já vem certa para o uso local:
 
 ```
 AUTH_SECRET="valor-gerado"
@@ -37,7 +38,11 @@ pnpm db:seed                             # carrega os dados de demonstração
 pnpm dev
 ```
 
-Abra <http://localhost:3000> e entre como Ana.
+Abra <http://localhost:3000> e entre com `ana@demo.local` / `demo1234`. O login abre o Pipeline, com Bruto
+R$ 640.000,00 e Balanceado R$ 353.000,00.
+
+Os containers têm nome fixo (`pipeline3c`): duas cópias do projeto na mesma máquina usam o mesmo banco, e
+`pnpm db:seed` em uma restaura os dados de demonstração vistos pela outra.
 
 ## Usuários de demonstração
 

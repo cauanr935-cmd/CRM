@@ -1,0 +1,24 @@
+Gate G5 (automático)
+Data: 2026-12-13T13:08:44-03:00
+Commit: 694bd19 (main)
+
+✅ estrutura de pastas
+✅ prisma generate
+✅ lint
+✅ typecheck
+✅ build
+✅ testes de unidade e contrato, cobertura do domínio >= 95%
+    Test Files  14 passed (14)
+    Tests  171 passed (171)
+✅ banco de teste
+✅ migrações no db_test
+✅ testes de integração
+    Test Files  13 passed (13)
+    Tests  272 passed (272)
+✅ testes de desempenho
+    Test Files  1 passed (1)
+    Tests  2 passed (2)
+✅ preparação do banco para E2E
+✅ testes E2E
+    57 passed (3.4m)
+RESULTADO: APROVADO

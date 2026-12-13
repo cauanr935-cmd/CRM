@@ -13,7 +13,7 @@ Legenda: 🔴 bloqueia alguma tarefa · 🟡 decisão assumida (o trabalho segui
   3) na raiz do projeto rode `docker compose up -d db`; 4) escreva "PEND-H01: Resolvido".
 - Status: ABERTA (fecha sozinha se AC-0.3-b passar)
 
-### PEND-H02 · 🔴 Dependência humana · Segredo de autenticação
+### PEND-H02 · ✅ Resolvida para uso local · era dependência humana · Segredo de autenticação
 - Bloqueia: T2.4 em ambiente real (os testes usam um segredo fixo).
 - Como resolver: rode `openssl rand -base64 32`, cole em `.env` como `AUTH_SECRET=...`.
   Não cole o valor aqui.
@@ -106,3 +106,8 @@ PEND-H02 (ambiente local): segredo gerado no `.env`, ver a entrada acima.
 ### PEND-011 · 🟡 LACUNA · `/time` para vendedor responde 200 com a página 404
 - O conteúdo é o da 404 e nenhum dado aparece; o status é 200 porque o layout já começou o streaming.
 - **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-012 · 🟡 Teste intermitente no arraste do kanban (AC-4.2-c)
+- Falhou 2 vezes na suíte completa durante o desenvolvimento; não se reproduziu depois. Se voltar:
+  `pnpm test:e2e` e `pnpm exec playwright show-trace test-results/<pasta>/trace.zip`.
+- **Status:** ABERTA, não bloqueante · aberta em 2026-12-13
