@@ -1,18 +1,18 @@
-Gate G2 (automático) - PARCIAL
-Data: 2026-12-13T08:57:58-03:00
-Commit: e767f96 (main)
+Gate G2 (automático)
+Data: 2026-12-13T09:04:06-03:00
+Commit: 6c5082c (main)
 
 ✅ estrutura de pastas
 ✅ prisma generate
 ✅ lint
 ✅ typecheck
 ✅ build
-✅ testes de unidade e contrato
+✅ testes de unidade e contrato, cobertura do domínio >= 95%
     Test Files  12 passed (12)
     Tests  168 passed (168)
 ✅ banco de teste
 ✅ migrações no db_test
 ✅ testes de integração
-    Test Files  4 passed (4)
-    Tests  63 passed (63)
+    Test Files  6 passed (6)
+    Tests  93 passed (93)
 RESULTADO: APROVADO

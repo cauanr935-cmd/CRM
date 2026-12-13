@@ -95,3 +95,9 @@ PEND-H02 (ambiente local): segredo gerado no `.env`, ver a entrada acima.
 - Excluir empresa apaga os contatos e zera `indicadaPorEmpresaId` que apontava para ela. Vendedor define a própria meta.
   Mover para a mesma fase não faz nada. Editar não conta como interação (RN-27); registrar atividade conta.
 - **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-010 · 🟡 LACUNA · Importação e exportação CSV (T2.5) — CONFIRA
+- Exportação sem filtro de status traz só as ABERTAS (a planilha não tem coluna de status).
+- Na importação: título = nome da empresa, dono = quem importa; **importar o mesmo arquivo duas vezes duplica** e uma
+  falha de banco no meio deixa as linhas anteriores gravadas. Células começando com `= + - @` ganham `'` (anti-fórmula).
+- **Status:** ASSUMIDA · aberta em 2026-12-13

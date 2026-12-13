@@ -4,7 +4,7 @@
 |---|---|---|---|
 | E0 Fundação e contratos | G0 | ✅ | 2026-12-13 |
 | E1 Domínio | G1 | ✅ | 2026-12-13 |
-| E2 Persistência e auth | G2 | ⏳ | |
+| E2 Persistência e auth | G2 | ✅ | 2026-12-13 |
 | E3 API | G3 | ⏳ | |
 | E4 UI | G4 | ⏳ | |
 | E5 MVP | G5 | ⏳ | |
@@ -28,11 +28,11 @@
 | T1.4 | 1A | INTEGRADA | task/T1.4 | 7/7 | |
 | T1.5 | 1A | INTEGRADA | task/T1.5 | 4/4 | |
 | T1.6 | 1A | INTEGRADA | task/T1.6 | 6/6 | |
-| T2.1 | 2A | PENDENTE | | 0/4 | |
-| T2.2 | 2B | PENDENTE | | 0/5 | |
-| T2.3 | 2B | PENDENTE | | 0/4 | |
-| T2.4 | 2A | PENDENTE | | 0/4 | |
-| T2.5 | 2C | PENDENTE | | 0/4 | |
+| T2.1 | 2A | INTEGRADA | task/T2.1 | 4/4 | |
+| T2.2 | 2B | INTEGRADA | task/T2.2 | 5/5 | |
+| T2.3 | 2B | INTEGRADA | task/T2.3 | 4/4 | |
+| T2.4 | 2A | INTEGRADA | task/T2.4 | 4/4 | |
+| T2.5 | 2C | INTEGRADA | task/T2.5 | 4/4 | |
 | T3.1 | 3A | PENDENTE | | 0/5 | |
 | T3.2 | 3A | PENDENTE | | 0/3 | |
 | T3.3 | 3A | PENDENTE | | 0/2 | |
