@@ -81,7 +81,7 @@ function Barras({ barras, prefixo, descricao }: { barras: Barra[]; prefixo: stri
             dataKey="nome"
             // Espaço não separável: cada nome fica numa linha só.
             tickFormatter={(nome: string) => nome.replaceAll(' ', '\u00a0')}
-            width={112}
+            width={128}
             tick={{ fontSize: 12 }}
             axisLine={false}
             tickLine={false}
