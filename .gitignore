@@ -51,3 +51,5 @@ next-env.d.ts
 
 # client gerado pelo Prisma
 /src/generated/
+# gerado pelo next dev
+/AGENTS.md
