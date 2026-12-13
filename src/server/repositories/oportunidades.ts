@@ -308,7 +308,8 @@ export async function excluirOportunidade(ctx: Ctx, id: string, agora: Date = ne
 }
 
 /**
- * RN-28: a confirmação do pulo é conferida por quem chama; aqui só fica registrada.
+ * RN-28: a confirmação do pulo é conferida por quem chama, em `conferir` (roda com a linha travada;
+ * se lançar, nada muda); aqui só fica registrada.
  * Mover para a fase atual não muda nada e não gera histórico.
  */
 export async function moverFase(
@@ -316,12 +317,14 @@ export async function moverFase(
   id: string,
   fase: Fase,
   agora?: Date,
+  conferir?: (faseAtual: Fase) => void,
 ): Promise<OportunidadeRegistro | null> {
   return alterar(
     ctx,
     id,
     async (tx, atual, em) => {
       exigirAberta(atual);
+      conferir?.(atual.fase);
       if (atual.fase === fase) return;
       await tx.oportunidade.update({ where: { id }, data: { fase, ultimaInteracaoEm: em } });
       await registrarHistorico(tx, {
