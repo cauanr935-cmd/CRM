@@ -89,6 +89,7 @@ PEND-H02 (ambiente local): segredo gerado no `.env`, ver a entrada acima.
 ### PEND-008 · 🟡 LACUNA · Sessão e limite de tentativas de login (T2.4)
 - Sessão JWT de 12 h, revalidada no banco a cada chamada. **Não há limite de tentativas de login**: resolver antes
   de expor o app na internet (Etapa 8).
+- **Atualização (T5.3):** limite de falhas implementado; restam as ressalvas de docs/SEGURANCA.md.
 - **Status:** ASSUMIDA · aberta em 2026-12-13
 
 ### PEND-009 · 🟡 LACUNA · Comportamentos definidos na persistência (T2.2/T2.3)

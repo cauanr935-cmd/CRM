@@ -107,5 +107,6 @@ Os dados de desenvolvimento ficam no volume do Docker. `docker compose down -v` 
 
 ## Antes de expor na internet
 
-Este roteiro é para uso local. Não há limite de tentativas de login e as senhas de demonstração são públicas
-(PEND-008 em [PENDENCIAS.md](PENDENCIAS.md)).
+Este roteiro é para uso local, e as senhas de demonstração são públicas. O login limita as tentativas erradas
+(10 por e-mail e 30 por IP a cada 15 minutos, em memória), mas o limite por IP só é confiável atrás de um proxy
+reverso, que também deve fornecer HSTS. Detalhes em [docs/SEGURANCA.md](docs/SEGURANCA.md).
