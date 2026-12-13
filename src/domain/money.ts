@@ -12,6 +12,15 @@ export function formatBRL(centavos: number): string {
   return `${centavos < 0 ? '-' : ''}R$ ${reais},${String(resto).padStart(2, '0')}`;
 }
 
+/** Soma de centavos que falha em vez de perder precisão (RN-07). */
+export function somarCentavos(valores: number[]): number {
+  return valores.reduce((soma, v) => {
+    const total = soma + v;
+    garantirInteiroSeguro(total);
+    return total;
+  }, 0);
+}
+
 /**
  * Vírgula é sempre decimal. Sem vírgula, ponto seguido de exatamente 3 dígitos é milhar;
  * caso contrário, é decimal. Negativos e texto inválido geram erro.

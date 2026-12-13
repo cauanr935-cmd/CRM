@@ -49,6 +49,10 @@ export function calcularMetaReversa(e: EntradaMetaReversa): {
 } {
   validar(e);
   const vendas = ceilDiv(e.metaCentavos, e.ticketMedioCentavos);
+  // Três divisões por até 1% multiplicam o volume por até 1.000.000.
+  if (vendas > Math.floor(Number.MAX_SAFE_INTEGER / 1_000_000)) {
+    throw new ErroValidacaoMetaReversa('metaCentavos', 'A meta é grande demais para esse ticket médio.');
+  }
   const propostas = ceilDiv(vendas * 100, e.taxaPropostaVenda);
   const reunioes = ceilDiv(propostas * 100, e.taxaReuniaoProposta);
   const prospects = ceilDiv(reunioes * 100, e.taxaProspectReuniao);
@@ -88,12 +92,13 @@ function taxa(numerador: number, denominador: number, padrao: number): number {
  * RN-18: taxas calculadas sobre as linhas do `HistoricoFase` dos últimos 180 dias
  * (de `hoje - 180 × 24h` até `hoje`, limites inclusos).
  *
- * - Base: oportunidades distintas com ao menos uma linha na janela. Com menos de 10,
+ * - Base: oportunidades distintas com ao menos uma linha na janela; a fase alcançada considera todo
+ *   o histórico delas até `hoje`. Com menos de 10,
  *   devolve o padrão do livro e `fonte: 'padrao_livro'`.
- * - "Chegou a X": alguma linha na janela tem `deFase` ou `paraFase` em X ou além (pular fases
+ * - "Chegou a X": alguma linha da oportunidade tem `deFase` ou `paraFase` em X ou além (pular fases
  *   conta as intermediárias; voltar de fase não desfaz), ou a oportunidade foi ganha.
  *   Toda oportunidade da base chegou a Prospecção.
- * - "Foi ganha": o `paraStatus` mais recente na janela é `GANHA` (uma reaberta não conta).
+ * - "Foi ganha": o `paraStatus` mais recente é `GANHA` (uma reaberta não conta).
  *   A ganha vale como tendo chegado a todas as fases, no numerador e no denominador.
  * - Se ninguém chegou a X, aquela taxa fica no padrão do livro.
  */
@@ -108,8 +113,11 @@ export function taxasHistoricas(
 } {
   const fim = hoje.getTime();
   const inicio = fim - HISTORICO.janelaDias * 24 * 60 * 60 * 1000;
+  const ativas = new Set(
+    hist.filter((h) => h.em.getTime() >= inicio && h.em.getTime() <= fim).map((h) => h.oportunidadeId),
+  );
   const linhas = hist
-    .filter((h) => h.em.getTime() >= inicio && h.em.getTime() <= fim)
+    .filter((h) => ativas.has(h.oportunidadeId) && h.em.getTime() <= fim)
     .sort((a, b) => a.em.getTime() - b.em.getTime());
 
   const base = new Map<string, { ordem: number; status?: Status }>();

@@ -32,6 +32,6 @@ export function parseMesPlanilha(texto: string): string {
     mes = MESES.findIndex((x) => x === nome || (nome.length === 3 && x.startsWith(nome))) + 1;
     ano = m[2].length === 2 ? 2000 + Number(m[2]) : Number(m[2]);
   }
-  if (!ano || !mes || mes < 1 || mes > 12) throw new Error(`Mês inválido: "${texto}"`);
+  if (!ano || ano < 2000 || !mes || mes < 1 || mes > 12) throw new Error(`Mês inválido: "${texto}"`);
   return `${ano}-${String(mes).padStart(2, '0')}`;
 }

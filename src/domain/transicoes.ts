@@ -20,7 +20,11 @@ const ENTRADA_INVALIDA: Result = { ok: false, erros: [{ campo: '', mensagem: 'Da
 
 function dataValida(v: unknown): boolean {
   if (v instanceof Date) return !Number.isNaN(v.getTime());
-  return typeof v === 'string' && ISO_COM_FUSO.test(v) && !Number.isNaN(Date.parse(v));
+  if (typeof v !== 'string' || !ISO_COM_FUSO.test(v) || Number.isNaN(Date.parse(v))) return false;
+  // Rejeita datas que o JavaScript "rola" para o dia seguinte (31/04, 24:00).
+  const [ano, mes, dia, hora] = v.split(/[-T:]/).map(Number);
+  const d = new Date(Date.UTC(ano, mes - 1, dia));
+  return d.getUTCMonth() === mes - 1 && d.getUTCDate() === dia && hora < 24;
 }
 
 /**

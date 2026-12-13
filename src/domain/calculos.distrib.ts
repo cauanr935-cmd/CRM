@@ -1,6 +1,7 @@
 import { ponderadoDe } from './calculos';
 import { mesDe } from './datas';
 import { FASES, type Fase } from './fases';
+import { somarCentavos } from './money';
 import type { OportunidadeCalc } from './tipos';
 
 /** RN-03: só abertas entram nas distribuições e no ponderado. */
@@ -9,8 +10,8 @@ const abertas = (os: OportunidadeCalc[]) => os.filter((o) => o.status === 'ABERT
 function somar(os: OportunidadeCalc[]) {
   return {
     qtd: os.length,
-    brutoCentavos: os.reduce((s, o) => s + o.valorCentavos, 0),
-    ponderadoCentavos: os.reduce((s, o) => s + ponderadoDe(o), 0),
+    brutoCentavos: somarCentavos(os.map((o) => o.valorCentavos)),
+    ponderadoCentavos: somarCentavos(os.map(ponderadoDe)),
   };
 }
 
@@ -43,11 +44,8 @@ export function porMes(
 
 /** RN-13: `valorFechadoCentavos` das ganhas cujo `fechadaEm` cai no mês, no fuso do projeto. */
 export function realizadoDoMes(os: OportunidadeCalc[], mes: string): number {
-  return os.reduce(
-    (s, o) =>
-      o.status === 'GANHA' && o.fechadaEm && mesDe(o.fechadaEm) === mes ? s + (o.valorFechadoCentavos ?? 0) : s,
-    0,
-  );
+  const ganhas = os.filter((o) => o.status === 'GANHA' && o.fechadaEm && mesDe(o.fechadaEm) === mes);
+  return somarCentavos(ganhas.map((o) => o.valorFechadoCentavos ?? 0));
 }
 
 /** RN-14: cobertura com 2 casas; `null` sem meta (ou meta zero). */
@@ -58,7 +56,7 @@ export function forecastDoMes(
 ): { realizadoCentavos: number; ponderadoMesCentavos: number; forecastCentavos: number; coberturaPct: number | null } {
   const realizadoCentavos = realizadoDoMes(os, mes);
   const ponderadoMesCentavos = somar(abertas(os).filter((o) => o.mesExpectativa === mes)).ponderadoCentavos;
-  const forecastCentavos = realizadoCentavos + ponderadoMesCentavos;
+  const forecastCentavos = somarCentavos([realizadoCentavos, ponderadoMesCentavos]);
   const coberturaPct = metaCentavos ? Math.round((forecastCentavos * 10000) / metaCentavos) / 100 : null;
   return { realizadoCentavos, ponderadoMesCentavos, forecastCentavos, coberturaPct };
 }

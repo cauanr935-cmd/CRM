@@ -3,7 +3,7 @@
 | Etapa | Gate | Situação | Data |
 |---|---|---|---|
 | E0 Fundação e contratos | G0 | ✅ | 2026-12-13 |
-| E1 Domínio | G1 | ⏳ | |
+| E1 Domínio | G1 | ✅ | 2026-12-13 |
 | E2 Persistência e auth | G2 | ⏳ | |
 | E3 API | G3 | ⏳ | |
 | E4 UI | G4 | ⏳ | |
@@ -22,12 +22,12 @@
 | T0.5 | 0B | INTEGRADA | task/T0.5 | 3/3 | |
 | T0.6 | 0B | INTEGRADA | task/T0.6 | 4/4 | |
 | T0.7 | 0B | INTEGRADA | task/T0.7 | 2/2 | |
-| T1.1 | 1A | PENDENTE | | 0/6 | |
-| T1.2 | 1A | PENDENTE | | 0/6 | |
-| T1.3 | 1A | PENDENTE | | 0/6 | |
-| T1.4 | 1A | PENDENTE | | 0/7 | |
-| T1.5 | 1A | PENDENTE | | 0/4 | |
-| T1.6 | 1A | PENDENTE | | 0/6 | |
+| T1.1 | 1A | INTEGRADA | task/T1.1 | 6/6 | |
+| T1.2 | 1A | INTEGRADA | task/T1.2 | 6/6 | |
+| T1.3 | 1A | INTEGRADA | task/T1.3 | 6/6 | |
+| T1.4 | 1A | INTEGRADA | task/T1.4 | 7/7 | |
+| T1.5 | 1A | INTEGRADA | task/T1.5 | 4/4 | |
+| T1.6 | 1A | INTEGRADA | task/T1.6 | 6/6 | |
 | T2.1 | 2A | PENDENTE | | 0/4 | |
 | T2.2 | 2B | PENDENTE | | 0/5 | |
 | T2.3 | 2B | PENDENTE | | 0/4 | |
