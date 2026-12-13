@@ -90,6 +90,7 @@ passo "estrutura de pastas" bash scripts/check-structure.sh
 if [ -f prisma/schema.prisma ]; then passo "prisma generate" pnpm exec prisma generate; fi
 passo "lint" pnpm lint
 passo "typecheck" pnpm typecheck
+passo "build" pnpm build
 
 if [ "$N" -ge 1 ] && [ "$PARCIAL" = 0 ]; then
   passo "testes de unidade e contrato, cobertura do domínio >= 95%" pnpm exec vitest run --coverage

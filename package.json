@@ -1,6 +1,5 @@
 {
   "name": "pipeline-3c",
-  "type": "commonjs",
   "version": "0.1.0",
   "private": true,
   "scripts": {

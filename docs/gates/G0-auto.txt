@@ -1,12 +1,13 @@
 Gate G0 (automático)
-Data: 2026-12-13T08:43:46-03:00
-Commit: 724e819 (main)
+Data: 2026-12-13T08:44:04-03:00
+Commit: efc01ab (main)
 Aviso: há alterações não commitadas
 
 ✅ estrutura de pastas
 ✅ prisma generate
 ✅ lint
 ✅ typecheck
+✅ build
 ✅ testes de unidade e contrato
     Test Files  4 passed (4)
     Tests  25 passed (25)
