@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     ".claude/**",
     "coverage/**",
     "next-env.d.ts",
+    // Client gerado pelo Prisma
+    "src/generated/**",
   ]),
 ]);
 

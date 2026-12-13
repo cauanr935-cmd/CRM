@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  VENDEDOR
+  GESTOR
+}
+
+enum Fase {
+  PROSPECCAO
+  REUNIAO
+  PROPOSTA
+  NEGOCIACAO
+  NEG_AVANCADA
+  FECHAMENTO
+}
+
+enum StatusOportunidade {
+  ABERTA
+  GANHA
+  PERDIDA
+}
+
+enum Origem {
+  INBOUND
+  OUTBOUND
+  INDICACAO
+  OUTRO
+}
+
+enum TipoAtividade {
+  LIGACAO
+  REUNIAO
+  EMAIL
+  WHATSAPP
+  FOLLOW_UP
+  NOTA
+}
+
+enum PapelContato {
+  DECISOR
+  USUARIO
+  INFLUENCIADOR
+  COMPRADOR
+  OUTRO
+}
+
+enum MotivoPerda {
+  PRECO
+  TIMING
+  CONCORRENTE
+  SEM_RESPOSTA
+  SEM_ORCAMENTO
+  SEM_FIT
+  OUTRO
+}
+
+model User {
+  id            String         @id @default(cuid())
+  nome          String
+  email         String         @unique
+  senhaHash     String
+  role          Role           @default(VENDEDOR)
+  ativo         Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  oportunidades Oportunidade[]
+  metas         Meta[]
+}
+
+model Empresa {
+  id            String         @id @default(cuid())
+  nome          String
+  segmento      String?
+  site          String?
+  criadoPorId   String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  contatos      Contato[]
+  oportunidades Oportunidade[]
+
+  @@index([nome])
+}
+
+model Contato {
+  id        String       @id @default(cuid())
+  empresaId String
+  empresa   Empresa      @relation(fields: [empresaId], references: [id])
+  nome      String
+  cargo     String?
+  email     String?
+  telefone  String?
+  papel     PapelContato @default(OUTRO)
+  createdAt DateTime     @default(now())
+}
+
+model Oportunidade {
+  id                   String             @id @default(cuid())
+  titulo               String
+  empresaId            String
+  empresa              Empresa            @relation(fields: [empresaId], references: [id])
+  ownerId              String
+  owner                User               @relation(fields: [ownerId], references: [id])
+  valorCentavos        BigInt
+  fase                 Fase               @default(PROSPECCAO)
+  status               StatusOportunidade @default(ABERTA)
+  mesExpectativa       String // "YYYY-MM"
+  origem               Origem             @default(OUTBOUND)
+  indicadaPorEmpresaId String?
+  proximaAcao          String?
+  proximaAcaoEm        DateTime?
+  motivoPerda          MotivoPerda?
+  detalhePerda         String?
+  valorFechadoCentavos BigInt?
+  fechadaEm            DateTime?
+  ultimaInteracaoEm    DateTime           @default(now())
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  deletedAt            DateTime?
+  historico            HistoricoFase[]
+  atividades           Atividade[]
+
+  @@index([ownerId, status])
+  @@index([mesExpectativa])
+}
+
+model HistoricoFase {
+  id             String              @id @default(cuid())
+  oportunidadeId String
+  oportunidade   Oportunidade        @relation(fields: [oportunidadeId], references: [id])
+  deFase         Fase?
+  paraFase       Fase?
+  deStatus       StatusOportunidade?
+  paraStatus     StatusOportunidade?
+  pulouFases     Boolean             @default(false)
+  userId         String
+  em             DateTime            @default(now())
+
+  @@index([oportunidadeId, em])
+}
+
+model Atividade {
+  id             String        @id @default(cuid())
+  oportunidadeId String
+  oportunidade   Oportunidade  @relation(fields: [oportunidadeId], references: [id])
+  userId         String
+  tipo           TipoAtividade
+  descricao      String
+  em             DateTime
+  createdAt      DateTime      @default(now())
+}
+
+model Meta {
+  id            String @id @default(cuid())
+  userId        String
+  user          User   @relation(fields: [userId], references: [id])
+  mes           String // "YYYY-MM"
+  valorCentavos BigInt
+
+  @@unique([userId, mes])
+}
