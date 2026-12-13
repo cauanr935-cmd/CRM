@@ -1,0 +1,38 @@
+# Infra local (SPEC §9 T0.3). O nome do projeto é fixo para não colidir com outros containers da máquina.
+name: pipeline3c
+
+x-postgres: &postgres
+  image: postgres:16
+  healthcheck:
+    # -h 127.0.0.1: o servidor temporário do initdb só escuta no socket e não deve contar como pronto.
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+    interval: 3s
+    timeout: 3s
+    retries: 15
+    start_period: 5s
+
+services:
+  db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: crm
+      POSTGRES_DB: crm
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  db_test:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: crm
+      POSTGRES_DB: crm_test
+    ports:
+      - "127.0.0.1:5434:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+
+volumes:
+  db_data:
