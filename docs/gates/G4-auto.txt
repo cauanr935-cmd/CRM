@@ -1,0 +1,25 @@
+Gate G4 (automático) - PARCIAL
+Data: 2026-12-13T09:24:04-03:00
+Commit: 61e40e1 (main)
+Aviso: há alterações não commitadas
+
+✅ estrutura de pastas
+✅ prisma generate
+✅ lint
+✅ typecheck
+✅ build
+✅ testes de unidade e contrato
+    Test Files  13 passed (13)
+    Tests  170 passed (170)
+✅ banco de teste
+✅ migrações no db_test
+✅ testes de integração
+    Test Files  12 passed (12)
+    Tests  182 passed (182)
+✅ testes de desempenho
+    Test Files  1 passed (1)
+    Tests  2 passed (2)
+✅ preparação do banco para E2E
+✅ testes E2E
+    5 passed (16.2s)
+RESULTADO: APROVADO
