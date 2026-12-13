@@ -18,6 +18,7 @@ const integracao = mergeConfig(
   base,
   defineConfig({
     test: {
+    server: { deps: { inline: ['next-auth'] } },
       env: { DATABASE_URL: urlTeste, DATABASE_URL_TEST: urlTeste },
       setupFiles: existsSync(setup) ? [setup] : [],
       fileParallelism: false,

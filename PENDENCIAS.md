@@ -85,3 +85,8 @@ PEND-H02 (ambiente local): segredo gerado no `.env`, ver a entrada acima.
 ### PEND-007 · 🟡 LACUNA · Distribuições e forecast (T1.2)
 - `pctDoBruto` sem arredondamento; cobertura `null` também quando a meta é 0.
 - **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-008 · 🟡 LACUNA · Sessão e limite de tentativas de login (T2.4)
+- Sessão JWT de 12 h, revalidada no banco a cada chamada. **Não há limite de tentativas de login**: resolver antes
+  de expor o app na internet (Etapa 8).
+- **Status:** ASSUMIDA · aberta em 2026-12-13
