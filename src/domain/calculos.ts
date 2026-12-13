@@ -1,8 +1,10 @@
-import type { Fase } from './fases';
+import { probabilidadeDe, type Fase } from './fases';
 import type { OportunidadeCalc } from './tipos';
 
-export function ponderadoDe(_o: OportunidadeCalc): number {
-  throw new Error('NOT_IMPLEMENTED');
+/** RN-08: aritmética inteira, meio para cima. */
+export function ponderadoDe(o: OportunidadeCalc): number {
+  const produto = o.valorCentavos * probabilidadeDe(o.fase) + 50;
+  return (produto - (produto % 100)) / 100;
 }
 export function resumoPipeline(_os: OportunidadeCalc[]): {
   brutoCentavos: number;
