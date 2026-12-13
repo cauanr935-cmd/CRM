@@ -7,7 +7,7 @@ Legenda: 🔴 bloqueia alguma tarefa · 🟡 decisão assumida (o trabalho segui
 
 ## 🔴 Abertas — precisam de você
 
-### PEND-H01 · 🔴 Dependência humana · Docker e Postgres locais
+### PEND-H01 · ✅ Resolvida (AC-0.3-b passou em 2026-12-13) · era dependência humana · Docker e Postgres locais
 - Bloqueia: T2.1 em diante (banco). A Etapa 1 segue sem banco.
 - Como resolver: 1) instale o Docker Desktop; 2) abra-o e espere "running";
   3) na raiz do projeto rode `docker compose up -d db`; 4) escreva "PEND-H01: Resolvido".
@@ -54,3 +54,20 @@ PEND-H02 (ambiente local): segredo gerado no `.env`, ver a entrada acima.
 - **Padrão assumido:** Next 16 usa `src/proxy.ts` no lugar de `src/middleware.ts` (posse da T2.4); Prisma 7 usa
   `prisma.config.ts` (posse da T0.5) e adapter-pg; Auth.js é `next-auth@5` beta; DB na porta 5433.
 - **Reversibilidade:** média · **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-002 · 🟡 LACUNA · Numeração de linhas na importação CSV
+- **Etapa / tarefa:** E3 / T3.6 e E4 / T4.3 · **Padrão assumido:** o cabeçalho é a linha 1.
+- **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-003 · 🟡 LACUNA (permissão — CONFIRA) · Quem cria, edita e exclui contatos
+- **Etapa / tarefa:** E2 / T2.3, E3 / T3.2 · **Contexto:** `Contato` não tem criador no schema e a RN-31 só fala em "editáveis".
+- **Opções:** A) só o criador da empresa ou um gestor · B) qualquer vendedor pode criar
+- **Padrão assumido:** A (o mais restritivo). Pela SPEC §8.3, decisão de permissão deveria ser 🔴; como o padrão
+  só restringe, o trabalho segue. **Para mudar:** escreva "PEND-003: B".
+- **Status:** ASSUMIDA · aberta em 2026-12-13
+
+### PEND-004 · 🟡 LACUNA · Escolhas do contrato de API (T0.6) além da tabela 6.4
+- Listagem de oportunidades sem paginação e com totais das ABERTAS; `GET /api/empresas/:id` traz oportunidades e
+  totais; dashboard traz `porVendedor` para o gestor no modo time; PATCH aceita `ownerId` só para gestor;
+  DELETE responde 204; upload CSV no campo `arquivo` (máx. 5 MB).
+- **Status:** ASSUMIDA · aberta em 2026-12-13

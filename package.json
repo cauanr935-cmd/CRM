@@ -1,5 +1,6 @@
 {
   "name": "pipeline-3c",
+  "type": "commonjs",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -15,7 +16,8 @@
     "db:up": "docker compose up -d db db_test",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "pendencias": "vitest run -c vitest.pendencias.config.ts"
+    "pendencias": "vitest run -c vitest.pendencias.config.ts",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

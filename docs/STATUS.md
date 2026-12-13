@@ -2,7 +2,7 @@
 
 | Etapa | Gate | Situação | Data |
 |---|---|---|---|
-| E0 Fundação e contratos | G0 | ⏳ | |
+| E0 Fundação e contratos | G0 | ✅ | 2026-12-13 |
 | E1 Domínio | G1 | ⏳ | |
 | E2 Persistência e auth | G2 | ⏳ | |
 | E3 API | G3 | ⏳ | |
@@ -15,13 +15,13 @@
 ## Tarefas
 | ID | Onda | Status | Agente/branch | Critérios ✅/total | PENDs |
 |---|---|---|---|---|---|
-| T0.1 | 0A | INTEGRADA | orquestrador/main | 6/6 | PEND-001 |
-| T0.2 | 0B | INTEGRADA | orquestrador/main | 3/3 | |
-| T0.3 | 0B | PENDENTE | | 0/5 | |
-| T0.4 | 0B | PENDENTE | | 0/3 | |
-| T0.5 | 0B | PENDENTE | | 0/3 | |
-| T0.6 | 0B | PENDENTE | | 0/4 | |
-| T0.7 | 0B | PENDENTE | | 0/2 | |
+| T0.1 | 0A | INTEGRADA | task/T0.1 | 6/6 | |
+| T0.2 | 0B | INTEGRADA | task/T0.2 | 3/3 | |
+| T0.3 | 0B | INTEGRADA | task/T0.3 | 5/5 | |
+| T0.4 | 0B | INTEGRADA | task/T0.4 | 3/3 | |
+| T0.5 | 0B | INTEGRADA | task/T0.5 | 3/3 | |
+| T0.6 | 0B | INTEGRADA | task/T0.6 | 4/4 | |
+| T0.7 | 0B | INTEGRADA | task/T0.7 | 2/2 | |
 | T1.1 | 1A | PENDENTE | | 0/6 | |
 | T1.2 | 1A | PENDENTE | | 0/6 | |
 | T1.3 | 1A | PENDENTE | | 0/6 | |
